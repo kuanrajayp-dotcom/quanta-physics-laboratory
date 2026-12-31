@@ -12,7 +12,9 @@ From the repository root, run `python3 -m http.server 8000`, then open `http://l
 
 ## Verify
 
-Run `python3 scripts/check-legacy.py` with Python 3 and Node.js installed. This checks inline JavaScript syntax, not browser functionality or the scientific accuracy of the models. GitHub Actions is configured to run this check on pushes and pull requests. Browser testing and numerical validation remain outstanding.
+Run `python3 scripts/check-legacy.py` with Python 3 and Node.js installed. This checks inline JavaScript syntax, not browser functionality or the scientific accuracy of the models. Run `node --test scripts/test-physics.cjs` for seven regression tests covering Born probabilities, basis measurements, Bell CHSH, path marking, rectangular barrier flux and analytical transmission, Hermite polynomials, and entropy. All seven passed locally on the recovered source. These are representative checks, not complete scientific validation.
+
+For a local Chromium smoke test, install Python Playwright (`python -m pip install playwright==1.51.0`), install its browser (`python -m playwright install chromium`), then run `python scripts/browser-smoke.py`. GitHub Actions is configured to execute syntax, numerical and browser checks. Local browser execution could not be verified because Chromium was unavailable; consult the workflow for CI results.
 
 ## Development priorities
 
