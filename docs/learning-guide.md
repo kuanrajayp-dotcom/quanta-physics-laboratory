@@ -1,6 +1,6 @@
 # Learning guide
 
-Open `legacy/index.html` in your browser, or serve the repository with `python3 -m http.server 8000` and navigate to `/legacy/`.
+Open `index.html` in your browser, or serve the repository with `python3 -m http.server 8000` and navigate to `/`. Choose the original experiments or the Rabi oscillation lab.
 
 These exercises use idealized models in reduced units (ℏ = m = 1 where applicable). They illustrate concepts; they are not physical lab measurements.
 
@@ -18,6 +18,9 @@ Select Double-Slit Experiment. Set visibility to 1 and compare the displayed int
 
 ## 5. Bell correlations
 Select Bell's Theorem. Set Bob's angle to 45 degrees and run batches of pairs. Compare the ideal CHSH prediction (about 2.828) with the finite-sample estimate. Explain why random sampling creates fluctuations and why this model is not a loophole-free physical Bell experiment.
+
+## 6. Driven two-level system (Rabi oscillations)
+Open the Rabi experiment. Set Ω = 1 rad/µs and Δ = 0. Predict and observe an excited-state probability of approximately 1 at t = π µs. Next set Δ = 1 rad/µs, and locate the first peak around t = π/√2 µs; its probability should be 0.5. Compare Δ = −1, then set Ω = 0. Export the CSV and inspect the probability columns, which should sum to one within rounding error. Discuss why real systems with relaxation or dephasing need a more detailed model.
 
 ## Reporting an observation
 Record experiment name, parameter values, expected prediction, actual displayed result, browser/device, and reproducible steps. Open a GitHub issue if you discover a discrepancy or usability problem. Do not include private data.

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.0 — 2026-12-31
+
+- Added a browser-based launcher and a new Rabi oscillation experiment with drive, detuning, time, playback, and CSV export.
+- Documented the model's assumptions, limits, and classroom exercises.
+- Added six numerical tests and desktop/mobile smoke checks for the Rabi experiment and launcher.
+- Added issue templates for bug reports and educational feedback, and a pull request checklist.
+
 ## Standalone edition — 2026-12-31
 
 - Preserved the original archived, browser-only QUANTA application byte-for-byte.

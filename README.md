@@ -4,17 +4,17 @@ An interactive, browser-based educational laboratory for exploring quantum mecha
 
 ## Try it
 
-Download or clone the repository and open [legacy/index.html](legacy/index.html) in a modern browser. Alternatively, from the repository root run:
+Download or clone the repository and open [index.html](index.html) in a modern browser. The launcher links to the original laboratory and the new Rabi oscillations experiment. Alternatively, from the repository root run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000/legacy/ in a browser.
+Open http://localhost:8000/ in a browser.
 
 A newer modular demonstration is deployed at https://quanta-physics-laboratory.vercel.app/; the complete source of that edition is not in this repository yet. This repository contains the earlier standalone source, preserved byte-for-byte from the original archive (Git blob `c47ada1177ba73723d9af258b3c136b59eb67445`).
 
-## Explore twelve experiments
+## Explore the original twelve experiments
 
 | Experiment | What to explore |
 | --- | --- |
@@ -31,7 +31,13 @@ A newer modular demonstration is deployed at https://quanta-physics-laboratory.v
 | Measurement | Dephasing versus conditional state selection |
 | Bell's theorem | CHSH correlation predictions |
 
-The app also provides a mathematical playground and a knowledge assessment. Start with the [learning guide](docs/learning-guide.md).
+The original app also provides a mathematical playground and a knowledge assessment.
+
+## New: Rabi oscillations
+
+[Run the Rabi experiment](experiments/rabi/index.html) to investigate coherent transitions in an ideal driven two-level system. Vary drive strength, detuning and time, compare the excited-state population with its theoretical maximum, and export the predicted probabilities to CSV. The model is an analytic rotating-wave approximation with no dissipation.
+
+Start with the [learning guide](docs/learning-guide.md). Share reproducible observations, bug reports, or classroom feedback via the [feedback forms](https://github.com/kuanrajayp-dotcom/quanta-physics-laboratory/issues/new/choose).
 
 ## Verification
 
@@ -39,7 +45,7 @@ Run the syntax and numerical checks with Python 3 and Node.js:
 
 ```sh
 python3 scripts/check-legacy.py
-node --test scripts/test-physics.cjs
+node --test scripts/test-physics.cjs scripts/test-rabi.cjs
 ```
 
 For browser smoke checks, install Python Playwright and Chromium:
@@ -48,9 +54,10 @@ For browser smoke checks, install Python Playwright and Chromium:
 python -m pip install playwright==1.51.0
 python -m playwright install chromium
 python scripts/browser-smoke.py
+python scripts/test-rabi-browser.py
 ```
 
-GitHub Actions runs all three checks. See the [Actions tab](https://github.com/kuanrajayp-dotcom/quanta-physics-laboratory/actions) for current results. Seven numerical tests and the desktop/mobile Chromium smoke checks passed on the recovered standalone edition. These are representative checks, not exhaustive scientific or accessibility validation.
+GitHub Actions runs syntax, numerical regression, and browser checks. See the [Actions tab](https://github.com/kuanrajayp-dotcom/quanta-physics-laboratory/actions) for current results. The tests cover the recovered original edition and the new Rabi experiment. These are representative checks, not exhaustive scientific or accessibility validation.
 
 ## Limits and development
 
