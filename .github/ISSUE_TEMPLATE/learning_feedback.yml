@@ -1,0 +1,33 @@
+name: Learning or classroom feedback
+description: Share a real experience using QUANTA or suggest an educational improvement.
+title: "[Learning feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: Feedback is welcome from students, educators, and independent learners. Please do not include names of minors, school records, personal contact details, or confidential classroom data.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your perspective (optional)
+      options:
+        - Student
+        - Educator
+        - Independent learner
+        - Other
+  - type: input
+    id: experiment
+    attributes:
+      label: Experiment tried or topic requested
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What did you learn or what was confusing?
+      description: Describe your own observation, not an invented testimonial.
+    validations:
+      required: true
+  - type: textarea
+    id: improvements
+    attributes:
+      label: What should change?

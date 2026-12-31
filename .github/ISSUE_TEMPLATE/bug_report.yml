@@ -1,0 +1,39 @@
+name: Bug or physics discrepancy
+description: Report an incorrect result, broken interaction or accessibility issue.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Please describe a reproducible observation. Do not include personal data, passwords, student records, or private information.
+  - type: input
+    id: experiment
+    attributes:
+      label: Experiment or page
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and parameter values
+      description: Describe how to reproduce the issue, including units.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Include an equation or reference if reporting a physics discrepancy.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, device and version
+    validations:
+      required: false

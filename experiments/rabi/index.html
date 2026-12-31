@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabi Oscillations | QUANTA Physics Laboratory</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1c;--panel:#131e30;--border:#35445b;--text:#f3f6fc;--muted:#b2c2d8;--aqua:#77dfea;--violet:#bca9fd;font:16px/1.55 system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#19283f 0%,var(--bg) 52%);color:var(--text);min-height:100vh}
+main{max-width:1120px;padding:24px 22px 50px;margin:auto}a{color:var(--aqua)}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}.brand{font-weight:750;letter-spacing:.12em;font-size:.85rem;text-decoration:none}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.055em;margin:37px 0 12px}h2{font-size:1.15rem;margin:0 0 14px}p{margin:0 0 1em;color:var(--muted)}.lead{max-width:750px;font-size:1.1rem}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:18px;margin:26px 0}.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;min-width:0}.chart{height:300px;width:100%;display:block;border-radius:9px;overflow:hidden}.controls{display:grid;gap:20px}.param label{display:flex;justify-content:space-between;gap:10px;font-weight:650}.param output{font-variant-numeric:tabular-nums;color:var(--aqua)}.param input{width:100%;accent-color:var(--aqua);margin:10px 0 0;min-height:30px}.param small{display:block;color:var(--muted)}.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}.metric{padding:12px;border:1px solid var(--border);border-radius:12px}.metric span{display:block;color:var(--muted);font-size:.83rem}.metric output{font-size:clamp(1.1rem,2.4vw,1.7rem);font-weight:700;font-variant-numeric:tabular-nums}.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons button{padding:10px 13px;border:1px solid var(--border);background:#202e45;color:var(--text);border-radius:9px;font:inherit;cursor:pointer}.buttons button.primary{color:#061820;background:var(--aqua);border-color:var(--aqua);font-weight:750}.formula{overflow-wrap:anywhere;color:var(--aqua);font-weight:650;font-size:1.08rem}.study{display:grid;grid-template-columns:1fr 1fr;gap:18px}.study ol{padding-left:22px;color:var(--muted);margin:0}.study li+li{margin-top:7px}.legend{font-size:.84rem;display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);align-items:center}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;background:var(--aqua)}.legend i.limit{background:var(--violet)}footer{margin-top:30px;color:var(--muted);font-size:.9rem}.meter{height:8px;background:#273750;border-radius:20px;overflow:hidden;margin:8px 0 14px}.meter div{background:var(--aqua);height:100%;width:0%}
+@media(max-width:750px){.grid,.study{grid-template-columns:1fr}main{padding:18px 13px 35px}.panel{padding:15px}.chart{height:245px}.readouts{gap:5px}.metric{padding:8px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Lab navigation"><a class="brand" href="../../index.html">QUANTA / LAB</a><a href="../../legacy/index.html">Original experiments</a></nav>
+<h1>Drive a quantum transition.</h1>
+<p class="lead">Explore Rabi oscillations: a coherent drive moves population between two quantum energy levels. Change its strength or detuning to discover when complete transfer is possible.</p>
+<div class="grid">
+<section class="panel" aria-labelledby="plot-title">
+<h2 id="plot-title">Excited-state probability</h2>
+<div class="legend"><span><i></i>Probability Pₑ</span><span><i class="limit"></i>Maximum possible</span></div>
+<canvas id="chart" class="chart" role="img" aria-label="Line chart of excited-state probability against time. Current numerical values appear below."></canvas>
+<div class="meter" aria-hidden="true"><div id="fill"></div></div>
+<div class="readouts">
+<div class="metric"><span>Excited state</span><output id="excited">0.0%</output></div>
+<div class="metric"><span>Ground state</span><output id="ground">100.0%</output></div>
+<div class="metric"><span>Transfer limit</span><output id="ceiling">100.0%</output></div>
+</div>
+</section>
+<section class="panel controls" aria-labelledby="controls-title">
+<h2 id="controls-title">Experiment controls</h2>
+<div class="param"><label for="omega">Drive Ω <output id="omega-value">1.00</output></label><input id="omega" type="range" min="0" max="4" step=".05" value="1"><small>Angular frequency, rad/µs</small></div>
+<div class="param"><label for="delta">Detuning Δ <output id="delta-value">0.00</output></label><input id="delta" type="range" min="-4" max="4" step=".05" value="0"><small>Drive minus transition angular frequency, rad/µs</small></div>
+<div class="param"><label for="time">Time t <output id="time-value">0.00 µs</output></label><input id="time" type="range" min="0" max="12" step=".01" value="0"></div>
+<div class="buttons"><button id="play" class="primary" type="button">Play</button><button id="reset" type="button">Reset time</button><button id="resonance" type="button">Resonance</button><button id="csv" type="button">Export CSV</button></div>
+<p id="period">Oscillation period: 6.28 µs</p>
+</section>
+</div>
+<div class="study">
+<section class="panel"><h2>Model and assumptions</h2><p class="formula">Pₑ(t) = Ω²/(Ω² + Δ²) · sin²(√(Ω² + Δ²) · t/2)</p><p>Initially in the ground state, with a constant coherent drive and no dissipation. Uses the rotating-wave approximation. On resonance (Δ = 0), a pulse of length π/Ω gives full excitation. Off resonance the transfer ceiling falls below one.</p><p>This is an idealized teaching model, not a device calibration or a simulation of relaxation, dephasing or noise.</p></section>
+<section class="panel"><h2>Try these</h2><ol><li>Set Ω = 1, Δ = 0 and t ≈ π µs: predict the excitation.</li><li>Set Δ = 1 without changing Ω: explain why maximum transfer becomes 50%.</li><li>Compare positive and negative detuning. Does changing its sign alter the probability?</li><li>Set Ω = 0: what happens even when Δ is nonzero?</li></ol></section>
+</div>
+<footer>Found a discrepancy or want to share a classroom observation? <a href="https://github.com/kuanrajayp-dotcom/quanta-physics-laboratory/issues/new/choose">Share feedback on GitHub</a>.</footer>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body></html>
