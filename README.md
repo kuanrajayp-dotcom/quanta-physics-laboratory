@@ -4,6 +4,10 @@ An interactive, browser-based educational laboratory for exploring quantum mecha
 
 ## Try it
 
+**[Launch the live open-source laboratory](https://kuanrajayp-dotcom.github.io/quanta-physics-laboratory/)** — no installation required.
+
+For offline use, download the [latest versioned release](https://github.com/kuanrajayp-dotcom/quanta-physics-laboratory/releases/latest) and extract the source archive.
+
 Download or clone the repository and open [index.html](index.html) in a modern browser. The launcher links to the original laboratory and the new Rabi oscillations experiment. Alternatively, from the repository root run:
 
 ```sh
