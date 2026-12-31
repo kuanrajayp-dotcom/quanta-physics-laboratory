@@ -1,28 +1,63 @@
 # QUANTA Physics Laboratory
 
-Browser-based quantum physics education project with interactive scientific simulations and visualizations.
+An interactive, browser-based educational laboratory for exploring quantum mechanics. The standalone edition runs without a build step or runtime dependencies and is intended for students, educators and independent learners.
 
-## Repository status
+## Try it
 
-This is a private development repository. The earlier standalone QUANTA source is preserved in `legacy/index.html`, byte-for-byte matching the original archived file (Git blob `c47ada1177ba73723d9af258b3c136b59eb67445`). It is not the current production version. The current deployment has a separate modular source tree whose full contents must still be recovered. No public release or open-source license has yet been established.
+Download or clone the repository and open [legacy/index.html](legacy/index.html) in a modern browser. Alternatively, from the repository root run:
 
-## Run the recovered version
+```sh
+python3 -m http.server 8000
+```
 
-From the repository root, run `python3 -m http.server 8000`, then open `http://localhost:8000/legacy/` in a browser. This version does not require a build step.
+Open http://localhost:8000/legacy/ in a browser.
 
-## Verify
+A newer modular demonstration is deployed at https://quanta-physics-laboratory.vercel.app/; the complete source of that edition is not in this repository yet. This repository contains the earlier standalone source, preserved byte-for-byte from the original archive (Git blob `c47ada1177ba73723d9af258b3c136b59eb67445`).
 
-Run `python3 scripts/check-legacy.py` with Python 3 and Node.js installed. This checks inline JavaScript syntax, not browser functionality or the scientific accuracy of the models. Run `node --test scripts/test-physics.cjs` for seven regression tests covering Born probabilities, basis measurements, Bell CHSH, path marking, rectangular barrier flux and analytical transmission, Hermite polynomials, and entropy. All seven passed locally on the recovered source. These are representative checks, not complete scientific validation.
+## Explore twelve experiments
 
-For a local Chromium smoke test, install Python Playwright (`python -m pip install playwright==1.51.0`), install its browser (`python -m playwright install chromium`), then run `python scripts/browser-smoke.py`. GitHub Actions is configured to execute syntax, numerical and browser checks. Local browser execution could not be verified because Chromium was unavailable; consult the workflow for CI results.
+| Experiment | What to explore |
+| --- | --- |
+| Schrödinger's wave equation | Gaussian coherent state in a harmonic trap |
+| Heisenberg uncertainty | Position and momentum distributions |
+| Superposition | Bloch-sphere projection and measurement |
+| Entanglement | Singlet correlations |
+| Tunnelling | Rectangular barrier scattering |
+| Wave-particle duality | Interference and localized detections |
+| Pauli exclusion | Spin-orbital filling |
+| Born rule | Measurement statistics |
+| Harmonic oscillator | Stationary eigenstates |
+| Double slit | Diffraction, interference and path marking |
+| Measurement | Dephasing versus conditional state selection |
+| Bell's theorem | CHSH correlation predictions |
 
-## Development priorities
+The app also provides a mathematical playground and a knowledge assessment. Start with the [learning guide](docs/learning-guide.md).
 
-- Recover and verify the complete modular source from the current production deployment.
-- Document equations, units, approximations, and limitations for each experiment.
-- Test representative simulation outputs and mobile/accessibility behavior.
-- Review third-party assets and licensing before any public release.
+## Verification
 
-See CONTRIBUTING.md and SECURITY.md for development and reporting procedures.
+Run the syntax and numerical checks with Python 3 and Node.js:
 
-The project is intended for educational exploration, not as a substitute for validated scientific research software.
+```sh
+python3 scripts/check-legacy.py
+node --test scripts/test-physics.cjs
+```
+
+For browser smoke checks, install Python Playwright and Chromium:
+
+```sh
+python -m pip install playwright==1.51.0
+python -m playwright install chromium
+python scripts/browser-smoke.py
+```
+
+GitHub Actions runs all three checks. See the [Actions tab](https://github.com/kuanrajayp-dotcom/quanta-physics-laboratory/actions) for current results. Seven numerical tests and the desktop/mobile Chromium smoke checks passed on the recovered standalone edition. These are representative checks, not exhaustive scientific or accessibility validation.
+
+## Limits and development
+
+The models are idealized educational demonstrations, using reduced units where appropriate. They do not replace validated research software. The current focus is recovering the modular edition, expanding scientific and accessibility tests, and collecting genuine feedback from students and educators.
+
+The project is maintained by Kuanr Ajay Pratap. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), the [changelog](CHANGELOG.md), and the [issue tracker](https://github.com/kuanrajayp-dotcom/quanta-physics-laboratory/issues) for ongoing development.
+
+## License
+
+The code and documentation in this repository are available under the [MIT License](LICENSE). The separately deployed modular edition and its third-party assets are not included in this release.
